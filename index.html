@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://nthsygnewptjsuotzdyx.supabase.co; script-src &#x27;sha256-uAREE1Ultmc8NngTcRIApYUcuS8njZft2T7z8RqJ3Sc=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://nthsygnewptjsuotzdyx.supabase.co; script-src &#x27;sha256-DXpanBTOKsUxFAr1pb2SFQUKlb1HdF29uplGGWMC18g=&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -10,7 +10,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f4f5fa">
-<meta name="budget-version" content="2552e1d2a72b6000">
+<meta name="budget-version" content="47f82f79d69527b7">
 <title>Семейный бюджет</title>
 <style>
 :root{--bg:#f4f5fa;--paper:#fff;--ink:#192346;--muted:#515d78;--blue:#3149b5;--deep:#222f82;--soft:#e8edff;--line:#dfe4f0;--green:#216756;--coral:#a13f39;--quiet:#f3f5fc;--radius:22px}
@@ -153,6 +153,57 @@ details .fields{margin-top:10px}
 .sync-strip{font-size:13px;margin-bottom:10px}
 .sync-strip .text-button{min-height:44px}
 .ellipsis-value{max-width:58%;text-align:right;overflow-wrap:anywhere}
+/* навигация и экраны */
+.back-link{display:inline-flex;align-items:center;gap:2px;margin:4px 0 0 -10px;min-height:44px}
+.back-link svg{width:20px;height:20px}
+.next-bill{display:grid;gap:1px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line);font-size:14px}
+.next-bill span{color:var(--muted);font-size:13px}
+/* индикатор плана */
+.meter-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:10px 0 7px;font-variant-numeric:tabular-nums}
+.meter{height:8px;border-radius:8px;background:#e3e8f8;overflow:hidden}
+.meter span{display:block;height:100%;border-radius:inherit;background:var(--blue)}
+.meter.over span{background:var(--coral)}
+.over-text{display:inline-flex;align-items:center;gap:5px;color:var(--coral);font-weight:650}
+.over-text svg{width:14px;height:14px;flex:none}
+.limit-row{padding:11px 0}
+.limit-row+.limit-row{border-top:1px solid var(--line)}
+.limit-row .meter-head{margin-top:0}
+.limit-row small{display:block;margin-top:6px}
+/* диаграммы отчёта */
+:root{--series-in:#3149b5;--series-out:#f47230;--grid:#e6e9f2;--axis:#c3c9d8}
+#history>.field{margin-bottom:4px}
+.key{background:var(--series-in)}
+.key.out{background:var(--series-out)}
+.cols{padding:4px 0 0}
+.cols-plot{position:relative;height:190px;margin-right:46px}
+.grid-line{position:absolute;left:0;right:-46px;border-top:1px solid var(--grid);height:0}
+.grid-line:last-child{border-top-color:var(--axis)}
+.grid-line>span{position:absolute;right:0;top:-9px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;background:var(--paper);padding-left:4px}
+.cols-row{position:absolute;inset:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.col-group{position:relative;border:0;background:transparent;padding:0;display:grid;justify-items:center;height:100%;border-radius:10px;color:var(--muted)}
+.col-pair{position:absolute;bottom:0;display:flex;align-items:flex-end;gap:2px;height:100%}
+.col{display:block;width:13px;border-radius:4px 4px 0 0;transition:opacity .2s ease-out}
+.col.in{background:var(--series-in)}
+.col.out{background:var(--series-out)}
+.col-group[aria-pressed="false"] .col{opacity:.38}
+.col-label{position:absolute;bottom:-26px;font-size:12px;font-weight:650}
+.col-group[aria-pressed="true"] .col-label{color:var(--ink)}
+.col-group[aria-pressed="true"]::after{content:"";position:absolute;bottom:-31px;width:18px;height:2px;border-radius:2px;background:var(--ink)}
+.cols+.totals{margin-top:44px;border-top:1px solid var(--line);padding-top:12px}
+.table-view{font-size:13px}
+.table-view table{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+.table-view th,.table-view td{text-align:right;padding:6px 0 6px 8px;border-top:1px solid var(--line);font-weight:500}
+.table-view th[scope="row"],.table-view thead th:first-child{text-align:left;padding-left:0}
+.table-view thead th{color:var(--muted);border-top:0}
+.rank{margin-top:6px}
+.rank-row{padding:10px 0}
+.rank-row+.rank-row{border-top:1px solid var(--line)}
+.rank-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-variant-numeric:tabular-nums}
+.rank-head span{font-weight:650}
+.rank-bar{height:8px;margin:7px 0 5px;background:var(--quiet);border-radius:0 4px 4px 0}
+.rank-bar span{display:block;height:100%;background:var(--series-out);border-radius:0 4px 4px 0}
+.rank-bar.who span{background:var(--series-in)}
+::selection{background:#d5ddff}
 </style>
 </head>
 <body>
@@ -209,11 +260,11 @@ details .fields{margin-top:10px}
     <button type="button" data-tab="ledger">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M5 5h14M5 10h14M5 15h14M5 20h10"/></svg>Записи
     </button>
+    <button type="button" data-tab="manage">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="13" rx="2.5"/><path d="M3.5 10.5h17M15.5 15h2"/><path d="M6.5 6 15 3.5 16.2 6"/></svg>Счета
+    </button>
     <button type="button" data-tab="goals">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.2"/><path d="M12 12h.1"/></svg>Цели
-    </button>
-    <button type="button" data-tab="house">
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7M5.5 10v10h13V10M9 20v-6h6v6"/></svg>Дом
     </button>
     <button type="button" data-tab="history">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 20h16M7 16v-5m5 5V5m5 11V8"/></svg>Отчёт
@@ -630,8 +681,9 @@ function saveChanges() {
 function setTab(tab, focus=false) {
   activeTab = tab;
   for (const name of ['overview','ledger','manage','goals','house','history']) byId(name).hidden = name!==tab;
-  document.querySelectorAll('[data-tab]').forEach((button) => {
-    if (button.dataset.tab===tab) button.setAttribute('aria-current','page');
+  const navTab = tab==='house' ? 'goals' : tab;
+  document.querySelectorAll('.nav [data-tab]').forEach((button) => {
+    if (button.dataset.tab===navTab) button.setAttribute('aria-current','page');
     else button.removeAttribute('aria-current');
   });
   if (focus) window.scrollTo({top:0,behavior:'instant'});
@@ -702,7 +754,19 @@ function renderGoals(data) {
     '<p class="kicker">В запасе по последним данным</p><p class="value">'+amount(cushionSaved)+'</p>'+
     progress('Подушка',cushionSaved,state.goals.cushion.target,'green')+
     (state.goals.cushion.target===null?'<p class="muted">Укажите целевую сумму.</p>':cushionSaved===null?'<p class="muted">Укажите остаток на счетах при заполнении месяца.</p>':'<p class="muted">Цель '+amount(state.goals.cushion.target)+' · Осталось '+amount(state.goals.cushion.target-cushionSaved)+'</p>')+'</article>'+
-    '<article class="panel goal-card"><div class="goal-top"><h2>Дом</h2><button type="button" class="text-button" data-tab="house">План на дом</button></div><p class="kicker">Отложено</p><p class="value">'+amount(homeSaved)+'</p></article>';
+    homeGoalCard(homeSaved);
+}
+
+const backToGoals='<button type="button" class="text-button back-link" data-tab="goals"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg>Цели</button>';
+
+function homeGoalCard(homeSaved) {
+  const plan=state.house;
+  const own=plan.price===null ? null : houseNumbers(plan,homeSaved).own;
+  return '<article class="panel goal-card" id="goal-home"><div class="goal-top"><h2>Дом</h2><button type="button" class="text-button" data-tab="house">План на дом</button></div>'+
+    '<p class="kicker">Отложено</p><p class="value">'+amount(homeSaved)+'</p>'+
+    (own ? progress('Собрано на дом',homeSaved,own,'orange')+'<p class="muted">Цель своими деньгами '+amount(own)+' · Осталось '+amount(Math.max(0,own-homeSaved))+'</p>' :
+      '<p class="muted">Укажите смету и ипотеку в плане на дом, чтобы увидеть прогресс.</p>')+
+    '<div class="compact-tabs"><button type="button" class="secondary" data-action="operation" data-goal="home">Пополнить копилку</button><button type="button" class="secondary" data-tab="house">Ипотека и сроки</button></div></article>';
 }
 
 const nextContributionMonth = (latest) => latest && following(latest)>currentMonth() ? following(latest) : currentMonth();
@@ -724,7 +788,7 @@ function numberRows(rows) {
 function renderHouse(data) {
   const plan=state.house;
   if(plan.price===null){
-    byId('house').innerHTML='<h1 id="house-heading">Дом</h1><section class="panel section"><p>Укажите стоимость дома, сумму ипотеки и срок, чтобы увидеть план накоплений.</p><div class="actions"><button type="button" class="primary" data-action="house-plan">Настроить</button></div></section>';
+    byId('house').innerHTML=backToGoals+'<h1 id="house-heading">Дом</h1><section class="panel section"><p>Укажите стоимость дома, сумму ипотеки и срок, чтобы увидеть план накоплений.</p><div class="actions"><button type="button" class="primary" data-action="house-plan">Настроить</button></div></section>';
     return;
   }
   const { down,creditCapital,own,payment,gap }=houseNumbers(plan,data.homeSaved);
@@ -744,7 +808,7 @@ function renderHouse(data) {
   if (gap && required!==null && plan.monthly!==null && plan.monthly<required) forecast+='<p class="summary-box error">При выбранном взносе до указанного месяца будет не хватать '+amount(gap-plan.monthly*toDue)+'.</p>';
   const previousTarget=state.goals.home.target;
   byId('house').innerHTML=
-    '<h1 id="house-heading">Дом</h1><p class="muted">Планируем строительство. Ипотека пока только в расчёте.</p>'+
+    backToGoals+'<h1 id="house-heading">Дом</h1><p class="muted">Планируем строительство. Ипотека пока только в расчёте.</p>'+
     '<article class="panel goal-card home-panel"><div class="goal-top"><h2>Накопления на дом</h2><button type="button" class="text-button" data-action="house-plan">Настроить</button></div>'+
     '<p class="kicker">Ещё нужно собрать своими деньгами</p><p class="value">'+amount(gap)+'</p>'+
     progress('Собрано на дом',data.homeSaved,own || null,'orange')+
@@ -763,14 +827,80 @@ function renderHouse(data) {
     (plan.due||plan.monthly!==null?forecast:'<p class="notice">Укажите желаемый срок или ежемесячный взнос. Приложение рассчитает, сколько времени понадобится.</p>')+'</article>';
 }
 
+const shortMonths=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+const shortMonth=(key)=>shortMonths[Number(key.slice(5,7))-1];
+const monthIn=['январе','феврале','марте','апреле','мае','июне','июле','августе','сентябре','октябре','ноябре','декабре'];
+
+function niceCeiling(value) {
+  if (value<=0) return 100;
+  const power=10**Math.floor(Math.log10(value));
+  const step=[1,2,2.5,5,10].find((n)=>n*power>=value);
+  return step*power;
+}
+
+function compactRub(cents) {
+  const rub=cents/100;
+  if (rub>=1_000_000) return (rub/1_000_000).toLocaleString('ru-RU',{maximumFractionDigits:1})+' млн';
+  if (rub>=1000) return Math.round(rub/1000).toLocaleString('ru-RU')+' тыс';
+  return Math.round(rub).toLocaleString('ru-RU');
+}
+
+function signed(cents) {
+  return (cents>0?'+':cents<0?'−':'')+amount(Math.abs(cents));
+}
+
+function cashflowChart(data) {
+  const keys=data.keys.slice(-6);
+  const ceiling=niceCeiling(Math.max(1,...keys.flatMap((key)=>[data.months[key].income,data.months[key].spending])));
+  const height=(n)=>n>0 ? Math.max(1.5,n/ceiling*100) : 0;
+  const grid=[1,.5,0].map((share)=>'<span class="grid-line" style="bottom:'+(share*100)+'%"><span>'+(share?compactRub(ceiling*share):'0')+'</span></span>').join('');
+  const columns=keys.map((key)=>{
+    const row=data.months[key];
+    const selected=key===reportMonth;
+    return '<button type="button" class="col-group" data-action="report-month" data-month="'+key+'" aria-pressed="'+selected+'" aria-label="'+monthLabel(key)+': получили '+amount(row.income)+', потратили '+amount(row.spending)+'">'+
+      '<span class="col-pair" aria-hidden="true"><span class="col in" style="height:'+height(row.income)+'%"></span><span class="col out" style="height:'+height(row.spending)+'%"></span></span>'+
+      '<span class="col-label" aria-hidden="true">'+shortMonth(key)+'</span></button>';
+  }).join('');
+  const picked=data.months[reportMonth];
+  const net=picked.income-picked.spending;
+  const table='<details class="table-view"><summary>Таблица по месяцам</summary><table><thead><tr><th scope="col">Месяц</th><th scope="col">Получили</th><th scope="col">Потратили</th><th scope="col">Разница</th></tr></thead><tbody>'+
+    [...keys].reverse().map((key)=>{const r=data.months[key];return '<tr><th scope="row">'+monthLabel(key)+'</th><td>'+compactRub(r.income)+'</td><td>'+compactRub(r.spending)+'</td><td>'+signed(r.income-r.spending).replace(' ₽','')+'</td></tr>';}).join('')+
+    '</tbody></table></details>';
+  return '<article class="panel goal-card"><h2>Доходы и расходы</h2>'+
+    '<div class="chart-legend"><span class="legend-item"><span class="key"></span>Получили</span><span class="legend-item"><span class="key out"></span>Потратили</span><span class="legend-item muted">Нажмите на месяц</span></div>'+
+    '<div class="cols"><div class="cols-plot">'+grid+'<div class="cols-row">'+columns+'</div></div></div>'+
+    '<dl class="totals picked"><div><dt>'+monthLabel(reportMonth)+' · получили</dt><dd>'+amount(picked.income)+'</dd></div><div><dt>Потратили</dt><dd>'+amount(picked.spending)+'</dd></div>'+
+    '<div><dt>'+(net>=0?'Осталось за месяц':'Потратили больше, чем получили')+'</dt><dd class="'+(net<0?'negative':'positive')+'">'+signed(net)+'</dd></div></dl>'+table+'</article>';
+}
+
+function authorChart(month) {
+  const totals={};
+  for (const row of Object.values(state.transactions)) {
+    if (row.type!=='expense'||row.date.slice(0,7)!==month) continue;
+    const name=row.author||'Без подписи';
+    totals[name]=(totals[name]??0)+row.amount;
+  }
+  const entries=Object.entries(totals).sort((a,b)=>b[1]-a[1]);
+  if (entries.length<2) return '';
+  const sum=entries.reduce((s,[,v])=>s+v,0);
+  return '<article class="panel goal-card"><h2>Кто сколько потратил</h2><p class="notice">По записям за '+monthLabel(month).toLowerCase()+'. Ручные итоги месяца сюда не входят.</p>'+
+    '<div class="rank">'+entries.map(([name,value])=>rankRow(escapeText(name),value,sum,entries[0][1],'','who')).join('')+'</div></article>';
+}
+
+function rankRow(label,value,total,max,detail,style='') {
+  const share=Math.round(value/total*100);
+  return '<div class="rank-row"><div class="rank-head"><span>'+label+'</span><strong>'+amount(value)+'</strong></div>'+
+    '<div class="rank-bar '+style+'" aria-hidden="true"><span style="width:'+Math.max(1,value/max*100)+'%"></span></div>'+
+    '<small class="muted">'+(share<1?'меньше 1%':share+'%')+' расходов'+(detail?' · '+detail:'')+'</small></div>';
+}
+
 function renderHistory(data) {
-  const currentKeys=data.keys.slice(-6);
-  const values=currentKeys.flatMap((key)=>[data.months[key].income,data.months[key].spending]);
-  const scale=Math.max(1,...values);
-  const bar = (n,className,name) => '<div class="bar '+className+'" aria-label="'+name+' '+amount(n)+'"><span class="bar-track" aria-hidden="true"><span style="width:'+((n/scale)*100)+'%"></span></span><span>'+amount(n)+'</span></div>';
-  const chart=currentKeys.length ? '<div class="panel"><h2>Доходы и расходы</h2><div class="chart-legend"><span class="legend-item"><span class="key"></span>Получили</span><span class="legend-item"><span class="key out"></span>Потратили</span></div>'+
-    currentKeys.map((key)=>'<div class="chart-row"><h3>'+monthLabel(key)+'</h3>'+bar(data.months[key].income,'','Получили')+bar(data.months[key].spending,'out','Потратили')+'</div>').join('')+'</div>' :
-    '<div class="panel"><h2>Пока нет данных</h2><p class="notice">После заполнения месяца здесь появится диаграмма доходов и расходов.</p><div class="actions"><button type="button" class="primary" data-action="month" data-month="'+data.suggested+'">Заполнить месяц</button></div></div>';
+  if (!Object.hasOwn(data.months,reportMonth)) reportMonth=data.latest;
+  if (!reportMonth) {
+    byId('history').innerHTML='<h1 id="history-heading">Отчёт</h1><div class="panel section"><h2>Пока нет данных</h2><p class="notice">Добавьте первые записи, и здесь появятся диаграммы доходов и расходов.</p><div class="actions"><button type="button" class="primary" data-action="operation">＋ Запись</button></div></div>';
+    return;
+  }
+  const chart=cashflowChart(data);
   const legacyKeys=data.keys.filter((key)=>Object.hasOwn(state.months,key));
   const months=legacyKeys.length ? '<div class="section"><div class="section-head"><h2>Заполненные месяцы</h2></div><div class="panel months">'+
     [...legacyKeys].reverse().map((key)=>{
@@ -778,37 +908,49 @@ function renderHistory(data) {
       const diff=row.income-row.spending;
       return '<button type="button" class="month-item" data-action="month" data-month="'+key+'"><span><strong>'+monthLabel(key)+'</strong><br><small class="muted">Изменить запись</small></span><span class="small-value '+(diff<0?'negative':'positive')+'">'+(diff>0?'+':'')+amount(diff)+'</span></button>';
     }).join('')+'</div></div>' : '';
-  if (!Object.hasOwn(data.months,reportMonth)) reportMonth=data.latest;
-  byId('history').innerHTML='<h1 id="history-heading">Отчёт</h1><div id="expense-report"></div><div class="section">'+chart+'</div>'+months;
-  renderExpenseReport(data.keys,data.months);
+  byId('history').innerHTML='<h1 id="history-heading">Отчёт</h1>'+
+    '<div class="field"><label for="expense-month-select">Месяц отчёта</label><select id="expense-month-select">'+[...data.keys].reverse().map((key)=>'<option value="'+key+'"'+(key===reportMonth?' selected':'')+'>'+monthLabel(key)+'</option>').join('')+'</select></div>'+
+    chart+expenseReport(data.months)+authorChart(reportMonth)+months;
 }
 
-function renderExpenseReport(keys,months) {
-  const panel=byId('expense-report');
-  if (!reportMonth) {
-    panel.innerHTML='';
-    return;
-  }
-  const month=months[reportMonth];
+function monthSlices(month) {
   const together=categoryTotal(month.breakdown)+month.paid;
-  const entries=Object.entries(month.breakdown).map(([key,value])=>[expenseNames[key],value]);
-  if (month.paid) entries.push(['Отпуск',month.paid]);
-  if (month.spending>together) entries.push(['Без категории',month.spending-together]);
-  entries.sort((a,b)=>b[1]-a[1]);
-  const list=entries.length ? '<div class="breakdown-chart">'+entries.map(([label,value])=>
-    '<div><h3>'+label+'</h3><div class="bar out"><span class="bar-track" aria-hidden="true"><span style="width:'+(100*value/month.spending)+'%"></span></span><span>'+amount(value)+'</span></div></div>'
-  ).join('')+'</div>' : '<p class="notice">За этот месяц расходов не записано.</p>';
-  panel.innerHTML='<article class="panel goal-card"><div class="goal-top"><h2>На что потратили</h2><button class="text-button" type="button" data-action="expense-month" data-month="'+reportMonth+'">Изменить итог</button></div>'+
-    '<div class="field"><label for="expense-month-select">Месяц отчёта</label><select id="expense-month-select">'+[...keys].reverse().map((key)=>'<option value="'+key+'"'+(key===reportMonth?' selected':'')+'>'+monthLabel(key)+'</option>').join('')+'</select></div>'+
-    '<p class="notice">Всего за месяц <strong>'+amount(month.spending)+'</strong></p>'+list+'</article>';
+  const entries=Object.entries(month.breakdown).map(([key,value])=>[key,value]);
+  if (month.paid) entries.push(['vacation',month.paid]);
+  if (month.spending>together) entries.push(['uncategorized',month.spending-together]);
+  return entries.sort((a,b)=>b[1]-a[1]);
+}
+
+function expenseReport(months) {
+  const month=months[reportMonth];
+  const previousKey=monthKey(monthNumber(reportMonth)-1);
+  const inPrev='в '+monthIn[Number(previousKey.slice(5,7))-1];
+  const previous=months[previousKey];
+  const before=previous ? Object.fromEntries(monthSlices(previous)) : {};
+  const entries=monthSlices(month);
+  const label=(key)=>key==='uncategorized'?'Без категории':expenseNames[key];
+  const change=(key,value)=>{
+    if (!previous||!before[key]) return previous?inPrev+' не было':'';
+    const diff=Math.round((value-before[key])/before[key]*100);
+    if (diff===0) return 'как '+inPrev;
+    return (diff>0?'на '+diff+'% больше':'на '+Math.abs(diff)+'% меньше')+', чем '+inPrev;
+  };
+  const list=entries.length ? '<div class="rank">'+entries.map(([key,value])=>rankRow(label(key),value,month.spending,entries[0][1],change(key,value))).join('')+'</div>'
+    : '<p class="notice">За этот месяц расходов не записано.</p>';
+  const total=previous ? '<span class="muted"> · '+(month.spending>=previous.spending?'больше':'меньше')+' на '+amount(Math.abs(month.spending-previous.spending))+', чем '+inPrev+'</span>' : '';
+  return '<article class="panel goal-card" id="expense-report"><div class="goal-top"><h2>На что потратили</h2><button class="text-button" type="button" data-action="expense-month" data-month="'+reportMonth+'">Изменить итог</button></div>'+
+    '<p class="notice">Всего за '+monthLabel(reportMonth).toLowerCase()+' <strong>'+amount(month.spending)+'</strong>'+total+'</p>'+list+'</article>';
+}
+
+function rerenderReport(focusId) {
+  renderHistory(summarize());
+  if (focusId) byId(focusId)?.focus({preventScroll:true});
 }
 
 document.addEventListener('change',(event)=>{
   if (event.target.id==='expense-month-select') {
     reportMonth=event.target.value;
-    const data=summarize();
-    renderExpenseReport(data.keys,data.months);
-    byId('expense-month-select').focus();
+    rerenderReport('expense-month-select');
   }
 });
 
@@ -1055,13 +1197,10 @@ document.addEventListener('click',(event)=>{
     case 'apply-update': applyAppUpdate(); break;
     case 'month': openMonth(button.dataset.month); break;
     case 'expense-month': openMonth(button.dataset.month,'expense'); break;
+    case 'report-month': reportMonth=button.dataset.month; rerenderReport(); document.querySelector('.col-group[aria-pressed="true"]')?.focus({preventScroll:true}); break;
     case 'house-plan': openHousePlan(); break;
     case 'goal': openGoal(button.dataset.goal); break;
     case 'show-goal':
-      if (button.dataset.goal==='home') {
-        setTab('house',true);
-        break;
-      }
       setTab('goals',true);
       byId('goal-'+button.dataset.goal).scrollIntoView({block:'start'});
       break;
@@ -1103,18 +1242,34 @@ function setupButton(type,label,id='',style='text-button') {
 function listRow(title,detail,button='') {
   return '<div class="row"><div><strong>'+title+'</strong>'+(detail?'<br><small class="muted">'+detail+'</small>':'')+'</div>'+button+'</div>';
 }
+function limitActual(spent,key) {
+  return key==='vacation' ? spent.paid : spent.breakdown[key]??0;
+}
+
+function meter(label,actual,limit) {
+  const over=actual>limit;
+  const percent=limit>0 ? Math.min(100,actual/limit*100) : 100;
+  return '<div class="meter'+(over?' over':'')+'" role="meter" aria-label="'+escapeText(label)+'" aria-valuemin="0" aria-valuemax="'+limit+'" aria-valuenow="'+Math.min(actual,limit)+'" aria-valuetext="'+amount(actual)+' из '+amount(limit)+'"><span style="width:'+percent+'%"></span></div>';
+}
+
+function limitStatus(actual,limit) {
+  return actual>limit ? '<span class="over-text"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1.8 15 14H1z" fill="currentColor"/><path d="M8 6.2v3.6M8 11.6v.1" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>Сверх плана '+amount(actual-limit)+'</span>' : 'Осталось '+amount(limit-actual);
+}
+
 function overviewTools() {
   const month=currentMonth();
-  const total=combinedMonths(state)[month]?.spending??0;
+  const spent=combinedMonths(state)[month]??emptyMonth();
   const limits=state.limits[month]??{};
   const plan=categoryTotal(limits);
+  const actual=Object.keys(limits).reduce((sum,key)=>sum+limitActual(spent,key),0);
   const bills=plannedBills(month).filter((bill)=>!bill.paid);
   const upcoming=bills[0];
-  return '<section class="panel section operation-card" id="overview-plan"><h2>План и платежи</h2>'+
-    (plan?numberRows([['Расходы месяца',amount(total)],['Бюджет по категориям',amount(plan)],['Остаток по плану',amount(plan-total)]]):'<p class="notice">Задайте лимиты по категориям на этот месяц.</p>')+
-    (upcoming?'<p class="notice">'+escapeText(upcoming.name)+' · '+dayLabel(upcoming.date)+' · '+amount(upcoming.amount)+'</p>':'')+
+  return '<section class="panel section" id="overview-plan"><h2>План и платежи</h2>'+
+    (plan?'<div class="meter-head"><span>Потрачено <strong>'+amount(actual)+'</strong> из '+amount(plan)+'</span><span class="muted">'+limitStatus(actual,plan)+'</span></div>'+meter('План месяца',actual,plan)+
+      '<p class="notice">Считаются только категории с лимитом. Всего расходов за месяц '+amount(spent.spending)+'.</p>':'<p class="notice">Задайте лимиты по категориям на этот месяц.</p>')+
+    (upcoming?'<p class="next-bill"><span>Ближайший платёж</span><strong>'+escapeText(upcoming.name)+' · '+dayLabel(upcoming.date)+' · '+amount(upcoming.amount)+'</strong></p>':'')+
     '<div class="compact-tabs">'+setupButton('limits','План месяца',month,'secondary')+
-    '<button type="button" class="secondary" data-tab="manage">Счета и платежи</button></div></section>';
+    '<button type="button" class="secondary" data-tab="manage" data-manage="bills">Платежи</button></div></section>';
 }
 
 function renderLedger() {
@@ -1136,7 +1291,7 @@ function renderLedger() {
 }
 
 function sectionButtons() {
-  const nav={accounts:'Счета',limits:'План',bills:'Платежи',debts:'Долги'};
+  const nav={accounts:'Счета',bills:'Платежи',limits:'План',debts:'Долги'};
   return '<div class="compact-tabs" aria-label="Разделы бюджета">'+Object.entries(nav).map(([id,title])=>
     '<button type="button" class="'+(manageSection===id?'primary':'secondary')+'" data-manage="'+id+'">'+title+'</button>'
   ).join('')+'</div>';
@@ -1150,13 +1305,16 @@ function renderManage() {
       const total=accountTotal(id);
       return listRow(escapeText(a.name),total.balance===null?'Движение '+amount(total.delta)+' · Начальный остаток не указан':amount(total.balance),setupButton('account','Изменить',id));
     }).join('');
-    body='<h2>Счета</h2><div class="set-list">'+(items||'<p class="notice">Добавьте карту, наличные или накопительный счёт.</p>')+'</div><div class="actions">'+setupButton('account','Добавить счёт','','secondary')+'</div>';
+    const known=accounts.length>0&&accounts.every(([id])=>accountTotal(id).balance!==null);
+    const sum=known?accounts.reduce((total,[id])=>total+accountTotal(id).balance,0):null;
+    body='<div class="goal-top"><h2>Счета</h2>'+(sum===null?'':'<span class="small-value">'+amount(sum)+'</span>')+'</div>'+(sum===null?'':'<p class="notice">Всего на всех счетах</p>')+'<div class="set-list">'+(items||'<p class="notice">Добавьте карту, наличные или накопительный счёт.</p>')+'</div><div class="actions">'+setupButton('account','Добавить счёт','','secondary')+'</div>';
   }else if(manageSection==='limits'){
     const spent=combinedMonths(state)[planMonth]??emptyMonth();
     const limits=state.limits[planMonth]??{};
     const rows=Object.entries(limits).map(([key,value])=>{
-      const actual=key==='vacation'?spent.paid:spent.breakdown[key]??0;
-      return listRow(expenseNames[key],amount(actual)+' из '+amount(value)+(actual>value?' · Сверх лимита '+amount(actual-value):' · Осталось '+amount(value-actual)));
+      const actual=limitActual(spent,key);
+      return '<div class="limit-row"><div class="meter-head"><strong>'+expenseNames[key]+'</strong><span>'+amount(actual)+' из '+amount(value)+'</span></div>'+
+        meter(expenseNames[key],actual,value)+'<small class="muted">'+limitStatus(actual,value)+'</small></div>';
     }).join('');
     body='<div class="field"><label for="plan-month">Месяц плана</label><input id="plan-month" type="month" value="'+planMonth+'"></div>'+
       '<div class="set-list">'+(rows||'<p class="notice">Укажите лимиты для тех категорий, которые хотите контролировать.</p>')+'</div>'+
@@ -1175,7 +1333,7 @@ function renderManage() {
     const items=Object.entries(state.debts).map(([id,debt])=>listRow(escapeText(debt.name),'Осталось '+amount(debtRemaining(id)),setupButton('debt','Изменить',id))).join('');
     body='<h2>Долги</h2><div class="set-list">'+(items||'<p class="notice">Добавьте долг и выберите его при записи платежа. Приложение покажет остаток.</p>')+'</div><div class="actions">'+setupButton('debt','Добавить долг','','secondary')+'</div>';
   }
-  byId('manage').innerHTML=heading('manage-heading','Счета и план')+sectionButtons()+'<section class="panel section">'+body+'</section>';
+  byId('manage').innerHTML=heading('manage-heading','Счета и платежи')+sectionButtons()+'<section class="panel section">'+body+'</section>';
 }
 
 function operationContext() {
