@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://nthsygnewptjsuotzdyx.supabase.co; script-src &#x27;sha256-dVJpecoVpdCUWbPBI+An5v7dgG57MU/6v5RWTwblHAc=&#x27;; worker-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://nthsygnewptjsuotzdyx.supabase.co; script-src &#x27;sha256-gOmH2BBN5DwztR6H2bzdwts8YmC3YwxrUdTlRHqmtw8=&#x27;; worker-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -15,7 +15,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Бюджет">
-<meta name="budget-version" content="5805e6dfd9cdcc56">
+<meta name="budget-version" content="4fc945cb6f652dde">
 <title>Семейный бюджет</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <style>
@@ -240,31 +240,61 @@ input[type="checkbox"]{accent-color:var(--blue)}
 .key.flat{background:repeating-linear-gradient(135deg,#c98a5c 0 2px,#efd2bb 2px 4px)}
 .progress.split+.chart-legend{margin:-4px 0 8px}
 /* тёмная тема — по настройке iPhone */
+/* тёмная тема: по настройке iPhone, если в приложении не выбрана светлая */
 @media (prefers-color-scheme: dark){
-  :root{--bg:#10131f;--paper:#191d2c;--ink:#e8ebf5;--muted:#a4acc4;--blue:#8a9cff;--deep:#c9d2ff;--soft:#262d4d;--line:#2b3148;--green:#5cc29d;--coral:#f28b80;--quiet:#21263a;--series-in:#7088f0;--series-out:#e76624;--grid:#2a3046;--axis:#454c66}
-  body{background:#0b0d16}
-  .hero{background:#28317a}
-  .hero p{color:#d6dcff}
-  .hero .primary{background:#fff;color:#28317a}
-  .primary{background:#4b60d6;color:#fff}
-  .alert{background:#3a1f1d;color:#ffc9c2}
-  .progress,.meter{background:#262c42}
-  .progress.green span{background:#3fa883}
-  .progress.orange span,.progress.split .saved,.key.home{background:#d0814a}
-  .progress.split .flat,.key.flat{background:repeating-linear-gradient(135deg,#b8703f 0 3px,#5e4232 3px 6px)}
-  .goal-mark.cushion{background:#3fa883}
-  .goal-mark.home{background:#d0814a}
-  .field input,.field select{border-color:#343b56}
-  .field input::placeholder{color:#8b93ab}
-  .form-error,.summary-box.error{color:var(--coral)}
-  .toast{background:#e8ebf5;color:#10131f}
-  .tour{background:var(--paper);box-shadow:0 14px 54px #00000080}
-  .update-banner{border-color:#3b4677}
-  dialog{box-shadow:0 -6px 30px #00000066}
-  dialog::backdrop{background:#000000b3}
-  .segmented button[aria-pressed="true"]{background:#323a5c;box-shadow:none}
-  ::selection{background:#3a4680}
+  :root:not([data-theme="light"]){--bg:#10131f;--paper:#191d2c;--ink:#e8ebf5;--muted:#a4acc4;--blue:#8a9cff;--deep:#c9d2ff;--soft:#262d4d;--line:#2b3148;--green:#5cc29d;--coral:#f28b80;--quiet:#21263a;--series-in:#7088f0;--series-out:#e76624;--grid:#2a3046;--axis:#454c66}
+  :root:not([data-theme="light"]) body{background:#0b0d16}
+  :root:not([data-theme="light"]) .hero{background:#28317a}
+  :root:not([data-theme="light"]) .hero p{color:#d6dcff}
+  :root:not([data-theme="light"]) .hero .primary{background:#fff;color:#28317a}
+  :root:not([data-theme="light"]) .primary{background:#4b60d6;color:#fff}
+  :root:not([data-theme="light"]) .alert{background:#3a1f1d;color:#ffc9c2}
+  :root:not([data-theme="light"]) .progress,:root:not([data-theme="light"]) .meter{background:#262c42}
+  :root:not([data-theme="light"]) .progress.green span{background:#3fa883}
+  :root:not([data-theme="light"]) .progress.orange span,:root:not([data-theme="light"]) .progress.split .saved,:root:not([data-theme="light"]) .key.home{background:#d0814a}
+  :root:not([data-theme="light"]) .progress.split .flat,:root:not([data-theme="light"]) .key.flat{background:repeating-linear-gradient(135deg,#b8703f 0 3px,#5e4232 3px 6px)}
+  :root:not([data-theme="light"]) .goal-mark.cushion{background:#3fa883}
+  :root:not([data-theme="light"]) .goal-mark.home{background:#d0814a}
+  :root:not([data-theme="light"]) .field input,:root:not([data-theme="light"]) .field select{border-color:#343b56}
+  :root:not([data-theme="light"]) .field input::placeholder{color:#8b93ab}
+  :root:not([data-theme="light"]) .form-error,:root:not([data-theme="light"]) .summary-box.error{color:var(--coral)}
+  :root:not([data-theme="light"]) .toast{background:#e8ebf5;color:#10131f}
+  :root:not([data-theme="light"]) .tour{background:var(--paper);box-shadow:0 14px 54px #00000080}
+  :root:not([data-theme="light"]) .update-banner{border-color:#3b4677}
+  :root:not([data-theme="light"]) dialog{box-shadow:0 -6px 30px #00000066}
+  :root:not([data-theme="light"]) dialog::backdrop{background:#000000b3}
+  :root:not([data-theme="light"]) .segmented button[aria-pressed="true"]{background:#323a5c;box-shadow:none}
+  :root:not([data-theme="light"]) ::selection{background:#3a4680}
 }
+/* тёмная тема, выбранная в приложении */
+:root[data-theme="dark"]{--bg:#10131f;--paper:#191d2c;--ink:#e8ebf5;--muted:#a4acc4;--blue:#8a9cff;--deep:#c9d2ff;--soft:#262d4d;--line:#2b3148;--green:#5cc29d;--coral:#f28b80;--quiet:#21263a;--series-in:#7088f0;--series-out:#e76624;--grid:#2a3046;--axis:#454c66}
+:root[data-theme="dark"] body{background:#0b0d16}
+:root[data-theme="dark"] .hero{background:#28317a}
+:root[data-theme="dark"] .hero p{color:#d6dcff}
+:root[data-theme="dark"] .hero .primary{background:#fff;color:#28317a}
+:root[data-theme="dark"] .primary{background:#4b60d6;color:#fff}
+:root[data-theme="dark"] .alert{background:#3a1f1d;color:#ffc9c2}
+:root[data-theme="dark"] .progress,:root[data-theme="dark"] .meter{background:#262c42}
+:root[data-theme="dark"] .progress.green span{background:#3fa883}
+:root[data-theme="dark"] .progress.orange span,:root[data-theme="dark"] .progress.split .saved,:root[data-theme="dark"] .key.home{background:#d0814a}
+:root[data-theme="dark"] .progress.split .flat,:root[data-theme="dark"] .key.flat{background:repeating-linear-gradient(135deg,#b8703f 0 3px,#5e4232 3px 6px)}
+:root[data-theme="dark"] .goal-mark.cushion{background:#3fa883}
+:root[data-theme="dark"] .goal-mark.home{background:#d0814a}
+:root[data-theme="dark"] .field input,:root[data-theme="dark"] .field select{border-color:#343b56}
+:root[data-theme="dark"] .field input::placeholder{color:#8b93ab}
+:root[data-theme="dark"] .form-error,:root[data-theme="dark"] .summary-box.error{color:var(--coral)}
+:root[data-theme="dark"] .toast{background:#e8ebf5;color:#10131f}
+:root[data-theme="dark"] .tour{background:var(--paper);box-shadow:0 14px 54px #00000080}
+:root[data-theme="dark"] .update-banner{border-color:#3b4677}
+:root[data-theme="dark"] dialog{box-shadow:0 -6px 30px #00000066}
+:root[data-theme="dark"] dialog::backdrop{background:#000000b3}
+:root[data-theme="dark"] .segmented button[aria-pressed="true"]{background:#323a5c;box-shadow:none}
+:root[data-theme="dark"] ::selection{background:#3a4680}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+.theme-field{margin:2px 0 18px}
+.theme-field .segmented{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:6px}
+.settings-heading{font-size:16px;margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -294,7 +324,7 @@ input[type="checkbox"]{accent-color:var(--blue)}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3.8 10.5 12 4l8.2 6.5v8a1.3 1.3 0 0 1-1.3 1.3H5.1a1.3 1.3 0 0 1-1.3-1.3z"/><path d="M8 15h8M10 12h4"/></svg>
     </div>
     <span class="brand-name">Семейный бюджет</span>
-    <button type="button" class="icon-button settings" aria-label="Резервная копия и хранение" data-action="storage">
+    <button type="button" class="icon-button settings" aria-label="Настройки и резервная копия" data-action="storage">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h14a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1zm1 5v8a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-8m-8 4h4"/></svg>
     </button>
   </header>
@@ -394,7 +424,15 @@ input[type="checkbox"]{accent-color:var(--blue)}
 </dialog>
 <dialog id="storage-dialog" aria-labelledby="storage-title">
   <div class="dialog-content">
-    <div class="dialog-head"><h2 id="storage-title">Резервная копия</h2><button class="icon-button" type="button" data-close aria-label="Закрыть">✕</button></div>
+    <div class="dialog-head"><h2 id="storage-title">Настройки</h2><button class="icon-button" type="button" data-close aria-label="Закрыть">✕</button></div>
+    <div class="theme-field"><h3 class="settings-heading" id="theme-label">Тема</h3>
+      <div class="segmented" role="group" aria-labelledby="theme-label">
+        <button type="button" data-theme-choice="auto" aria-pressed="true">Как в iPhone</button>
+        <button type="button" data-theme-choice="light" aria-pressed="false">Светлая</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">Тёмная</button>
+      </div>
+    </div>
+    <h3 class="settings-heading">Резервная копия</h3>
     <p class="muted">Записи хранятся в этом браузере. Скачайте копию, чтобы перенести их на другой телефон или восстановить после очистки браузера.</p>
     <div class="actions">
       <button type="button" class="primary" data-action="download">Скачать копию</button>
@@ -454,6 +492,30 @@ input[type="checkbox"]{accent-color:var(--blue)}
 'use strict';
 const cloudConfig={"url": "https://nthsygnewptjsuotzdyx.supabase.co", "key": "sb_publishable_NQigBuL8-cpMdKlVpAgewg_fDh-S-a5"};
 const byId = (id) => document.getElementById(id);
+const themeKey = 'family-budget-mobile-v1.theme';
+const themeColors = {light:'#f4f5fa',dark:'#10131f'};
+function readTheme() {
+  try { const value=localStorage.getItem(themeKey); return ['light','dark'].includes(value)?value:'auto'; } catch { return 'auto'; }
+}
+function applyTheme(choice) {
+  const root=document.documentElement;
+  if (choice==='auto') root.removeAttribute('data-theme'); else root.dataset.theme=choice;
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta)=>{
+    if (!meta.dataset.media) meta.dataset.media=meta.media;
+    meta.media=choice==='auto'?meta.dataset.media:'all';
+    if (choice!=='auto') meta.content=themeColors[choice];
+    else meta.content=meta.dataset.media.includes('dark')?themeColors.dark:themeColors.light;
+  });
+  document.querySelectorAll('[data-theme-choice]').forEach((button)=>button.setAttribute('aria-pressed',String(button.dataset.themeChoice===choice)));
+}
+applyTheme(readTheme());
+document.addEventListener('click',(event)=>{
+  const button=event.target.closest('[data-theme-choice]');
+  if (!button) return;
+  const choice=button.dataset.themeChoice;
+  try { if (choice==='auto') localStorage.removeItem(themeKey); else localStorage.setItem(themeKey,choice); } catch {}
+  applyTheme(choice);
+});
 const storageKey = 'family-budget-mobile-v1';
 const names = { vacation:'Отпуск', cushion:'Подушка', home:'Дом' };
 const categories = Object.freeze({
@@ -1979,7 +2041,7 @@ const tourSteps=[
   {tab:'ledger',target:'#ledger-heading',title:'Исправьте запись в любой момент',text:'Откройте запись в списке и поменяйте сумму, дату или категорию.'},
   {tab:'manage',target:'[data-manage="accounts"]',title:'Настройте счета, лимиты и платежи',text:'Добавьте карту или наличные, задайте план расходов и отмечайте регулярные платежи по мере оплаты.'},
   {tab:'goals',target:'#goal-vacation',title:'Положите деньги в копилку',text:'В новой записи выберите «Перевод» и назначение «На отпуск» или «На дом». Это пополнение копилки.'},
-  {tab:'history',target:'#history-heading',title:'Проверьте итоги месяца',text:'В отчёте видно, сколько получили, на что потратили и какие месяцы уже заполнены. Обучение можно повторить через кнопку резервной копии.'}
+  {tab:'history',target:'#history-heading',title:'Проверьте итоги месяца',text:'В отчёте видно, сколько получили, на что потратили и какие месяцы уже заполнены. Обучение можно повторить в настройках — кнопка справа вверху.'}
 ];
 let tourIndex=-1;
 function drawTour(){
