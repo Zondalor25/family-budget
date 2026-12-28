@@ -2,12 +2,12 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://nthsygnewptjsuotzdyx.supabase.co; script-src &#x27;sha256-68LPN4htIWOF8eFH4oD6r+Rp/W76funDC+rBykOLjqU=&#x27;; worker-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://nthsygnewptjsuotzdyx.supabase.co; script-src &#x27;sha256-dTPBdXLtXZo+eZ+J659rUYGZbDNVNRjBoSorhDB/BJ0=&#x27;; worker-src &#x27;self&#x27;; manifest-src &#x27;self&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" href="./apple-touch-icon.png">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f4f5fa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10131f" media="(prefers-color-scheme: dark)">
@@ -15,7 +15,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Бюджет">
-<meta name="budget-version" content="3f8827c1e5b49bff">
+<meta name="budget-version" content="846f1405defb2441">
 <title>Семейный бюджет</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <style>
@@ -29,11 +29,11 @@
 /* тёмная тема, выбранная в приложении */
 :root[data-theme="dark"]{--bg:#10131f;--paper:#1a1e2e;--ink:#e8ebf5;--muted:#a4acc4;--blue:#96a6ff;--deep:#c9d2ff;--soft:#283052;--line:#2b3148;--green:#5cc29d;--coral:#f28b80;--quiet:#232940;--field-line:#343b56;--placeholder:#8f97b0;--fill:#4b60d6;--fill-ink:#fff;--hero:#28317a;--hero-soft:#ccd4ff;--hero-bar:#7587e6;--track:#262c42;--saved:#3fa883;--home:#d0814a;--flat-a:#b8703f;--flat-b:#5e4232;--alert-bg:#3a1f1d;--alert-ink:#ffc9c2;--thumb:#3a4367;--toast:#e8ebf5;--toast-ink:#10131f;--backdrop:#000000b3;--select:#3a4680;--series-in:#7088f0;--series-out:#e76624;--grid:#2a3046;--axis:#454c66;--c-green:#0aac23;--c-blue:#338ced;--c-violet:#9887ef;--c-yellow:#d28e05;--c-red:#eb6263;--c-orange:#e76624;--c-pink:#e24d8b;--c-aqua:#00a888;--c-slate:#8d97b3;--lift:0 0 0 1px #ffffff0a;color-scheme:dark}
 
-*{box-sizing:border-box}
+*{box-sizing:border-box;touch-action:pan-x pan-y}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;touch-action:manipulation}
+button{cursor:pointer}
 button:disabled{cursor:default;opacity:.4}
 button:not(:disabled):active{opacity:.72}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #607bf6;outline-offset:2px}
@@ -2614,6 +2614,9 @@ function registerOffline() {
   if(!('serviceWorker' in navigator) || location.protocol!=='https:' || installedVersion==='local') return;
   navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
+
+// Масштаб щипком выключен: Safari не слушает user-scalable, поэтому жест гасим сами.
+for(const name of ['gesturestart','gesturechange']) document.addEventListener(name,event=>event.preventDefault(),{passive:false});
 
 function startUpdateChecks() {
   registerOffline();
